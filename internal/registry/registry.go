@@ -261,6 +261,9 @@ func (r *Registry) HostsForPort(port int) ([]string, bool) {
 // Snapshot returns global statistics and the top-N ports by current host count.
 // topN limits the returned port ranking.
 func (r *Registry) Snapshot(topN int) (Stats, []PortCount) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
 	count := map[int]int{}
 	hostCount := 0
 	scanCount := 0
